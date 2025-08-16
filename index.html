@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Studio Pro - Complete AI Content Creation Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .ai-gradient { background: linear-gradient(45deg, #FF6B6B, #4ECDC4, #45B7D1, #96CEB4, #FECA57); background-size: 300% 300%; animation: gradientShift 3s ease infinite; }
+        .premium-gradient { background: linear-gradient(45deg, #FFD700, #FFA500, #FF8C00); }
+        .glass-morphism { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .dark-glass { background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .chat-message { animation: slideIn 0.3s ease-out; }
+        .typing-indicator { animation: pulse 1.5s ease-in-out infinite; }
+        .feature-card { transition: all 0.3s ease; transform: translateY(0); }
+        .feature-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .loading-spinner { animation: spin 1s linear infinite; }
+        .progress-bar { transition: width 0.5s ease; }
+        .glow-effect { box-shadow: 0 0 20px rgba(102, 126, 234, 0.3); }
+        
+        @keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        
+        .floating { animation: float 3s ease-in-out infinite; }
+        .text-shadow { text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .premium-badge { position: relative; overflow: hidden; }
+        .premium-badge::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); animation: shimmer 2s infinite; }
+        @keyframes shimmer { 0% { left: -100%; } 100% { left: 100%; } }
+        
+        .voice-wave { display: inline-block; width: 4px; height: 20px; background: #4ECDC4; margin: 0 1px; animation: wave 1s ease-in-out infinite; }
+        .voice-wave:nth-child(2) { animation-delay: 0.1s; }
+        .voice-wave:nth-child(3) { animation-delay: 0.2s; }
+        .voice-wave:nth-child(4) { animation-delay: 0.3s; }
+        .voice-wave:nth-child(5) { animation-delay: 0.4s; }
+        @keyframes wave { 0%, 100% { height: 20px; } 50% { height: 5px; } }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <!-- Header -->
+    <header class="ai-gradient shadow-2xl sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg">
+                        <i class="fas fa-brain text-purple-600 text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white text-shadow">AI Studio Pro</h1>
+                        <p class="text-sm text-white opacity-90">Complete AI Creation Platform</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="premiumBtn" class="premium-gradient premium-badge px-4 py-2 rounded-full text-black font-semibold hover:opacity-90 transition">
+                        <i class="fas fa-crown"></i> Go Premium
+                    </button>
+                    <button id="menuToggle" class="lg:hidden text-white text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-gray-800 border-b border-gray-700">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center space-x-8 py-3 overflow-x-auto">
+                <button class="nav-btn active" data-section="chat">
+                    <i class="fas fa-comments"></i> AI Chat
+                </button>
+                <button class="nav-btn" data-section="tts">
+                    <i class="fas fa-microphone"></i> Text to Speech
+                </button>
+                <button class="nav-btn" data-section="image">
+                    <i class="fas fa-image"></i> Image Generator
+                </button>
+                <button class="nav-btn" data-section="video">
+                    <i class="fas fa-video"></i> Video Creator
+                </button>
+                <button class="nav-btn" data-section="tools">
+                    <i class="fas fa-tools"></i> AI Tools
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 max-w-6xl">
+
+        <!-- AI Chat Section -->
+        <section id="chat" class="section active">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <div class="lg:col-span-3">
+                    <div class="bg-gray-800 rounded-2xl shadow-2xl overflow-hidden">
+                        <div class="bg-gradient-to-r from-purple-600 to-blue-600 p-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                                        <i class="fas fa-robot text-purple-600"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold">AI Assistant</h3>
+                                        <p class="text-sm opacity-90">Online</p>
+                                    </div>
+                                </div>
+                                <button id="clearChat" class="text-white hover:text-gray-300">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="chatMessages" class="h-96 overflow-y-auto p-4 space-y-4">
+                            <div class="chat-message flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-robot text-white text-sm"></i>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-3 max-w-xs">
+                                    <p class="text-sm">Hello! I'm your AI assistant. How can I help you today?</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 border-t border-gray-700">
+                            <div class="flex space-x-2">
+                                <input type="text" id="chatInput" 
+                                       class="flex-1 bg-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                       placeholder="Type your message...">
+                                <button id="sendMessage" class="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-lg transition">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <!-- Ad Space -->
+                    <div class="bg-gray-800 rounded-lg p-4 text-center border-2 border-dashed border-gray-600">
+                        <i class="fas fa-ad text-3xl text-gray-500 mb-2"></i>
+                        <p class="text-gray-500">Advertisement</p>
+                        <p class="text-xs text-gray-600">Remove ads with Premium</p>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="bg-gray-800 rounded-lg p-4">
+                        <h4 class="font-semibold mb-3">Quick Actions</h4>
+                        <div class="space-y-2">
+                            <button class="w-full text-left p-2 hover:bg-gray-700 rounded text-sm">
+                                <i class="fas fa-lightbulb text-yellow-400 mr-2"></i> Generate Ideas
+                            </button>
+                            <button class="w-full text-left p-2 hover:bg-gray-700 rounded text-sm">
+                                <i class="fas fa-code text-green-400 mr-2"></i> Write Code
+                            </button>
+                            <button class="w-full text-left p-2 hover:bg-gray-700 rounded text-sm">
+                                <i class="fas fa-pen text-blue-400 mr-2"></i> Create Content
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Text to Speech Section -->
+        <section id="tts" class="section hidden">
+            <div class="bg-gray-800 rounded-2xl shadow-2xl p-8">
+                <div class="text-center mb-8">
+                    <div class="w-20 h-20 ai-gradient rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-microphone text-white text-3xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-2">AI Voice Generator</h2>
+                    <p class="text-gray-400">Convert text to realistic speech with multiple voice options</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Enter Text</label>
+                            <textarea id="ttsText" 
+                                      class="w-full h-32 bg-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none"
+                                      placeholder="Enter the text you want to convert to speech..."></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Voice Character</label>
+                                <select id="voiceSelect" class="w-full bg-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                    <option value="female-young">Sarah (Female, Young)</option>
+                                    <option value="male-young">David (Male, Young)</option>
+                                    <option value="female-mature">Emma (Female, Mature)</option>
+                                    <option value="male-mature">James (Male, Mature)</option>
+                                    <option value="child">Alex (Child)</option>
+                                    <option value="narrator">Morgan (Narrator)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Speed</label>
+                                <input type="range" id="speedRange" min="0.5" max="2" step="0.1" value="1" 
+                                       class="w-full">
+                                <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                    <span>0.5x</span>
+                                    <span>1x</span>
+                                    <span>2x</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="generateSpeech" class="w-full ai-gradient text-white py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition">
+                            <i class="fas fa-play mr-2"></i> Generate Speech
+                        </button>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Voice Preview -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <h4 class="font-semibold mb-4">Voice Preview</h4>
+                            <div id="voicePreview" class="text-center py-8">
+                                <div class="w-16 h-16 bg-gray-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-volume-up text-2xl"></i>
+                                </div>
+                                <p class="text-gray-400">Generate speech to preview</p>
+                            </div>
+                        </div>
+
+                        <!-- Generated Audio -->
+                        <div id="audioResult" class="hidden bg-gradient-to-r from-green-800 to-green-600 rounded-lg p-6">
+                            <h4 class="font-semibold mb-4">Generated Audio</h4>
+                            <div class="flex items-center justify-between mb-4">
+                                <button id="playAudio" class="bg-white text-green-800 px-4 py-2 rounded-lg font-semibold">
+                                    <i class="fas fa-play mr-2"></i> Play
+                                </button>
+                                <button id="downloadAudio" class="bg-white bg-opacity-20 text-white px-4 py-2 rounded-lg">
+                                    <i class="fas fa-download mr-2"></i> Download
+                                </button>
+                            </div>
+                            <div class="flex space-x-1 justify-center">
+                                <div class="voice-wave"></div>
+                                <div class="voice-wave"></div>
+                                <div class="voice-wave"></div>
+                                <div class="voice-wave"></div>
+                                <div class="voice-wave"></div>
+                            </div>
+                        </div>
+
+                        <!-- Ad Space -->
+                        <div class="bg-gray-700 rounded-lg p-4 text-center border-2 border-dashed border-gray-600">
+                            <i class="fas fa-ad text-2xl text-gray-500 mb-2"></i>
+                            <p class="text-gray-500 text-sm">Advertisement</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Generator Section -->
+        <section id="image" class="section hidden">
+            <div class="bg-gray-800 rounded-2xl shadow-2xl p-8">
+                <div class="text-center mb-8">
+                    <div class="w-20 h-20 ai-gradient rounded-full flex items-center justify-center mx-auto mb-4 floating">
+                        <i class="fas fa-image text-white text-3xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-2">AI Image Generator</h2>
+                    <p class="text-gray-400">Create stunning HD images from text descriptions</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Image Description</label>
+                            <textarea id="imagePrompt" 
+                                      class="w-full h-32 bg-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none"
+                                      placeholder="Describe the image you want to create..."></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Style</label>
+                                <select id="imageStyle" class="w-full bg-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                    <option value="realistic">Realistic</option>
+                                    <option value="artistic">Artistic</option>
+                                    <option value="cartoon">Cartoon</option>
+                                    <option value="oil-painting">Oil Painting</option>
+                                    <option value="watercolor">Watercolor</option>
+                                    <option value="cyberpunk">Cyberpunk</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Resolution</label>
+                                <select id="imageResolution" class="w-full bg-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                    <option value="512x512">512x512</option>
+                                    <option value="1024x1024">1024x1024 (HD)</option>
+                                    <option value="1920x1080">1920x1080 (Full HD)</option>
+                                    <option value="2048x2048">2048x2048 (Premium)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button id="generateImage" class="w-full ai-gradient text-white py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition">
+                            <i class="fas fa-magic mr-2"></i> Generate Image
+                        </button>
+
+                        <!-- Progress Bar -->
+                        <div id="imageProgress" class="hidden">
+                            <div class="bg-gray-700 rounded-full h-3 mb-2">
+                                <div class="progress-bar bg-purple-600 h-3 rounded-full" style="width: 0%"></div>
+                            </div>
+                            <p class="text-center text-sm text-gray-400">Generating image...</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Generated Image Preview -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <h4 class="font-semibold mb-4">Generated Image</h4>
+                            <div id="imageResult" class="aspect-square bg-gray-600 rounded-lg flex items-center justify-center">
+                                <div class="text-center">
+                                    <i class="fas fa-image text-4xl text-gray-500 mb-2"></i>
+                                    <p class="text-gray-400">Your generated image will appear here</p>
+                                </div>
+                            </div>
+                            <div id="imageActions" class="hidden mt-4 flex space-x-2">
+                                <button class="flex-1 bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg">
+                                    <i class="fas fa-download mr-2"></i> Download
+                                </button>
+                                <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg">
+                                    <i class="fas fa-share mr-2"></i> Share
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Recent Generations -->
+                        <div class="bg-gray-700 rounded-lg p-4">
+                            <h4 class="font-semibold mb-3">Recent Generations</h4>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="aspect-square bg-gray-600 rounded-lg"></div>
+                                <div class="aspect-square bg-gray-600 rounded-lg"></div>
+                                <div class="aspect-square bg-gray-600 rounded-lg"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Creator Section -->
+        <section id="video" class="section hidden">
+            <div class="bg-gray-800 rounded-2xl shadow-2xl p-8">
+                <div class="text-center mb-8">
+                    <div class="w-20 h-20 ai-gradient rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-video text-white text-3xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-2">AI Video Creator</h2>
+                    <p class="text-gray-400">Create amazing videos from text or images</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="flex space-x-4 mb-6">
+                            <button class="video-mode-btn active flex-1 bg-purple-600 text-white py-3 px-4 rounded-lg font-semibold" data-mode="text">
+                                <i class="fas fa-keyboard mr-2"></i> Text to Video
+                            </button>
+                            <button class="video-mode-btn flex-1 bg-gray-700 text-gray-300 py-3 px-4 rounded-lg font-semibold" data-mode="image">
+                                <i class="fas fa-image mr-2"></i> Image to Video
+                            </button>
+                        </div>
+
+                        <!-- Text to Video Mode -->
+                        <div id="textToVideo" class="video-mode">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Video Description</label>
+                                <textarea id="videoPrompt" 
+                                          class="w-full h-32 bg-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none"
+                                          placeholder="Describe the video you want to create..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Image to Video Mode -->
+                        <div id="imageToVideo" class="video-mode hidden">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Upload Image</label>
+                                <div class="border-2 border-dashed border-gray-600 rounded-lg p-8 text-center">
+                                    <i class="fas fa-cloud-upload-alt text-4xl text-gray-500 mb-4"></i>
+                                    <p class="text-gray-400 mb-2">Drag & drop image or click to browse</p>
+                                    <input type="file" id="imageUpload" class="hidden" accept="image/*">
+                                    <button onclick="document.getElementById('imageUpload').click()" 
+                                            class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg">
+                                        Choose Image
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Duration</label>
+                                <select id="videoDuration" class="w-full bg-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                    <option value="5">5 seconds</option>
+                                    <option value="10">10 seconds</option>
+                                    <option value="15">15 seconds</option>
+                                    <option value="30">30 seconds (Premium)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Quality</label>
+                                <select id="videoQuality" class="w-full bg-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                    <option value="720p">720p</option>
+                                    <option value="1080p">1080p (HD)</option>
+                                    <option value="4k">4K (Premium)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button id="generateVideo" class="w-full ai-gradient text-white py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition">
+                            <i class="fas fa-play mr-2"></i> Generate Video
+                        </button>
+
+                        <!-- Video Progress -->
+                        <div id="videoProgress" class="hidden">
+                            <div class="bg-gray-700 rounded-full h-3 mb-2">
+                                <div class="progress-bar bg-purple-600 h-3 rounded-full" style="width: 0%"></div>
+                            </div>
+                            <p class="text-center text-sm text-gray-400">Creating your video...</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Video Preview -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <h4 class="font-semibold mb-4">Video Preview</h4>
+                            <div id="videoResult" class="aspect-video bg-gray-600 rounded-lg flex items-center justify-center">
+                                <div class="text-center">
+                                    <i class="fas fa-video text-4xl text-gray-500 mb-2"></i>
+                                    <p class="text-gray-400">Your generated video will appear here</p>
+                                </div>
+                            </div>
+                            <div id="videoActions" class="hidden mt-4 flex space-x-2">
+                                <button class="flex-1 bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg">
+                                    <i class="fas fa-download mr-2"></i> Download
+                                </button>
+                                <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg">
+                                    <i class="fas fa-share mr-2"></i> Share
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Ad Space -->
+                        <div class="bg-gray-700 rounded-lg p-4 text-center border-2 border-dashed border-gray-600">
+                            <i class="fas fa-ad text-2xl text-gray-500 mb-2"></i>
+                            <p class="text-gray-500 text-sm">Advertisement</p>
+                            <p class="text-xs text-gray-600">Upgrade to remove ads</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Tools Section -->
+        <section id="tools" class="section hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold mb-4">AI Tools & Features</h2>
+                <p class="text-gray-400">Explore our comprehensive suite of AI-powered tools</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Copy & Paste Tool -->
+                <div class="feature-card bg-gray-800 rounded-xl p-6 shadow-xl">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-copy text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-center">Smart Copy Tool</h3>
+                    <p class="text-gray-400 text-center mb-4">Intelligent copy and paste with AI enhancement</p>
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition">
+                        Try Now
+                    </button>
+                </div>
+
+                <!-- Background Remover -->
+                <div class="feature-card bg-gray-800 rounded-xl p-6 shadow-xl">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-cut text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-center">Background Remover</h3>
+                    <p class="text-gray-400 text-center mb-4">Remove backgrounds from images instantly</p>
+                    <button class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg transition">
+                        Try Now
+                    </button>
+                </div>
+
+                <!-- Voice Cloning -->
+                <div class="feature-card bg-gray-800 rounded-xl p-6 shadow-xl">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-microphone-alt text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-center">Voice Cloning</h3>
+                    <p class="text-gray-400 text-center mb-4">Clone any voice with AI technology</p>
+                    <div class="premium-badge bg-yellow-500 text-black text-xs px-2 py-1 rounded-full mb-2 text-center">
+                        PREMIUM
+                    </div>
+                    <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-lg transition">
+                        Try Now
+                    </button>
+                </div>
+
+                <!-- More tools... -->
+                <div class="feature-card bg-gray-800 rounded-xl p-6 shadow-xl">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-language text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-center">Language Translator</h3>
+                    <p class="text-gray-400 text-center mb-4">Translate text to 100+ languages</p>
+                    <button class="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded-lg transition">
+                        Try Now
+                    </button>
+                </div>
+
+                <div class="feature-card bg-gray-800 rounded-xl p-6 shadow-xl">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-compress-alt text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-center">File Compressor</h3>
+                    <p class="text-gray-400 text-center mb-4">Compress images and videos efficiently</p>
+                    <button class="w-full bg-yellow-600 hover:bg-yellow-700 text-white py-2 rounded-lg transition">
+                        Try Now
+                    </button>
+                </div>
+
+                <div class="feature-card bg-gray-800 rounded-xl p-6 shadow-xl">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-qrcode text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-center">QR Generator</h3>
+                    <p class="text-gray-400 text-center mb-4">Create custom QR codes instantly</p>
+                    <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg transition">
+                        Try Now
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Premium Modal -->
+    <div id="premiumModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-gray-800 rounded-2xl max-w-md w-full p-8 text-center">
+            <div class="w-20 h-20 premium-gradient rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-crown text-white text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Upgrade to Premium</h3>
+            <p class="text-gray-400 mb-6">Unlock all features and remove ads</p>
+            
+            <div class="space-y-4 mb-6">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-check text-green-400"></i>
+                    <span>Unlimited AI generations</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-check text-green-400"></i>
+                    <span>HD & 4K quality</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-check text-green-400"></i>
+                    <span>No advertisements</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-check text-green-400"></i>
+                    <span>Priority processing</span>
+                </div>
+            </div>
+            
+            <div class="bg-gray-700 rounded-lg p-4 mb-6">
+                <div class="text-3xl font-bold premium-gradient bg-clip-text text-transparent">₹49</div>
+                <div class="text-gray-400">per month</div>
+            </div>
+            
+            <div class="flex space-x-4">
+                <button id="closePremiumModal" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white py-3 rounded-lg">
+                    Cancel
+                </button>
+                <button class="flex-1 premium-gradient text-black py-3 rounded-lg font-semibold">
+                    Subscribe Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700 py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <div class="w-12 h-12 ai-gradient rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-brain text-white text-xl"></i>
+                </div>
+                <h4 class="text-xl font-bold mb-2">AI Studio Pro</h4>
+                <p class="text-gray-400 mb-6">The future of AI-powered content creation</p>
+                
+                <!-- Large Ad Banner -->
+                <div class="bg-gray-700 rounded-lg p-6 mb-6 border-2 border-dashed border-gray-600">
+                    <i class="fas fa-ad text-3xl text-gray-500 mb-2"></i>
+                    <p class="text-gray-500">Large Advertisement Space</p>
+                    <p class="text-xs text-gray-600">728x90 Banner</p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-400 mb-6">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                    <a href="#" class="hover:text-white">Contact</a>
+                    <a href="#" class="hover:text-white">Support</a>
+                </div>
+                
+                <p class="text-gray-500 text-sm">
+                    © 2024 AI Studio Pro. All rights reserved. Made with ❤️ for creators
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('.section');
+
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetSection = btn.dataset.section;
+                
+                // Update active nav button
+                navButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Show target section, hide others
+                sections.forEach(section => {
+                    if (section.id === targetSection) {
+                        section.classList.remove('hidden');
+                        section.classList.add('active');
+                    } else {
+                        section.classList.add('hidden');
+                        section.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // Chat functionality
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+        const sendMessage = document.getElementById('sendMessage');
+
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chat-message flex items-start space-x-3';
+            
+            messageDiv.innerHTML = `
+                <div class="w-8 h-8 ${isUser ? 'bg-blue-600' : 'bg-purple-600'} rounded-full flex items-center justify-center">
+                    <i class="fas fa-${isUser ? 'user' : 'robot'} text-white text-sm"></i>
+                </div>
+                <div class="bg-gray-700 rounded-lg p-3 max-w-xs">
+                    <p class="text-sm">${message}</p>
+                </div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+            
+            addMessage(message, true);
+            chatInput.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                const responses = [
+                    "I understand your request. How can I help you further?",
+                    "That's an interesting question! Let me provide you with some insights.",
+                    "I'd be happy to assist you with that. Here's what I can suggest:",
+                    "Great question! Based on my knowledge, I can tell you that...",
+                    "I'm here to help! Let me break that down for you."
+                ];
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                addMessage(randomResponse);
+            }, 1000);
+        }
+
+        sendMessage.addEventListener('click', sendChatMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendChatMessage();
+            }
+        });
+
+        // Text to Speech functionality
+        const generateSpeech = document.getElementById('generateSpeech');
+        const ttsText = document.getElementById('ttsText');
+        const voicePreview = document.getElementById('voicePreview');
+        const audioResult = document.getElementById('audioResult');
+
+        generateSpeech.addEventListener('click', () => {
+            const text = ttsText.value.trim();
+            if (!text) {
+                alert('Please enter some text to convert to speech!');
+                return;
+            }
+
+            // Show loading state
+            generateSpeech.innerHTML = '<i class="fas fa-spinner loading-spinner mr-2"></i> Generating...';
+            generateSpeech.disabled = true;
+
+            // Simulate speech generation
+            setTimeout(() => {
+                voicePreview.innerHTML = `
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-check text-white text-2xl"></i>
+                        </div>
+                        <p class="text-green-400">Speech generated successfully!</p>
+                    </div>
+                `;
+                
+                audioResult.classList.remove('hidden');
+                generateSpeech.innerHTML = '<i class="fas fa-play mr-2"></i> Generate Speech';
+                generateSpeech.disabled = false;
+            }, 2000);
+        });
+
+        // Image Generation functionality
+        const generateImage = document.getElementById('generateImage');
+        const imagePrompt = document.getElementById('imagePrompt');
+        const imageResult = document.getElementById('imageResult');
+        const imageProgress = document.getElementById('imageProgress');
+        const imageActions = document.getElementById('imageActions');
+
+        generateImage.addEventListener('click', () => {
+            const prompt = imagePrompt.value.trim();
+            if (!prompt) {
+                alert('Please enter an image description!');
+                return;
+            }
+
+            // Show progress
+            imageProgress.classList.remove('hidden');
+            generateImage.disabled = true;
+            generateImage.innerHTML = '<i class="fas fa-spinner loading-spinner mr-2"></i> Generating...';
+
+            // Animate progress bar
+            let progress = 0;
+            const progressBar = imageProgress.querySelector('.progress-bar');
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                progressBar.style.width = progress + '%';
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    completeImageGeneration();
+                }
+            }, 200);
+        });
+
+        function completeImageGeneration() {
+            setTimeout(() => {
+                imageProgress.classList.add('hidden');
+                imageResult.innerHTML = `
+                    <div class="w-full h-full bg-gradient-to-br from-purple-400 to-pink-400 rounded-lg flex items-center justify-center">
+                        <div class="text-white text-center">
+                            <i class="fas fa-image text-6xl mb-4"></i>
+                            <p class="text-lg font-semibold">AI Generated Image</p>
+                            <p class="text-sm opacity-90">High Quality • 1024x1024</p>
+                        </div>
+                    </div>
+                `;
+                imageActions.classList.remove('hidden');
+                generateImage.disabled = false;
+                generateImage.innerHTML = '<i class="fas fa-magic mr-2"></i> Generate Image';
+            }, 1000);
+        }
+
+        // Video Generation functionality
+        const videoModeButtons = document.querySelectorAll('.video-mode-btn');
+        const videoModes = document.querySelectorAll('.video-mode');
+        const generateVideo = document.getElementById('generateVideo');
+
+        videoModeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const mode = btn.dataset.mode;
+                
+                // Update active button
+                videoModeButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-purple-600', 'text-white');
+                    b.classList.add('bg-gray-700', 'text-gray-300');
+                });
+                btn.classList.add('active', 'bg-purple-600', 'text-white');
+                btn.classList.remove('bg-gray-700', 'text-gray-300');
+                
+                // Show corresponding mode
+                videoModes.forEach(m => {
+                    if (m.id === mode + 'ToVideo') {
+                        m.classList.remove('hidden');
+                    } else {
+                        m.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        generateVideo.addEventListener('click', () => {
+            const videoProgress = document.getElementById('videoProgress');
+            const videoResult = document.getElementById('videoResult');
+            const videoActions = document.getElementById('videoActions');
+
+            // Show progress
+            videoProgress.classList.remove('hidden');
+            generateVideo.disabled = true;
+            generateVideo.innerHTML = '<i class="fas fa-spinner loading-spinner mr-2"></i> Creating...';
+
+            // Simulate video generation
+            let progress = 0;
+            const progressBar = videoProgress.querySelector('.progress-bar');
+            const interval = setInterval(() => {
+                progress += Math.random() * 10;
+                if (progress > 100) progress = 100;
+                progressBar.style.width = progress + '%';
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    completeVideoGeneration();
+                }
+            }, 300);
+        });
+
+        function completeVideoGeneration() {
+            setTimeout(() => {
+                const videoProgress = document.getElementById('videoProgress');
+                const videoResult = document.getElementById('videoResult');
+                const videoActions = document.getElementById('videoActions');
+
+                videoProgress.classList.add('hidden');
+                videoResult.innerHTML = `
+                    <video controls playsinline webkit-playsinline class="w-full h-full rounded-lg">
+                        <source src="data:video/mp4;base64," type="video/mp4">
+                        <div class="w-full h-full bg-gradient-to-br from-blue-400 to-purple-400 rounded-lg flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <i class="fas fa-play text-6xl mb-4"></i>
+                                <p class="text-lg font-semibold">AI Generated Video</p>
+                                <p class="text-sm opacity-90">HD Quality • 15 seconds</p>
+                            </div>
+                        </div>
+                    </video>
+                `;
+                videoActions.classList.remove('hidden');
+                generateVideo.disabled = false;
+                generateVideo.innerHTML = '<i class="fas fa-play mr-2"></i> Generate Video';
+            }, 1000);
+        }
+
+        // Premium Modal functionality
+        const premiumBtn = document.getElementById('premiumBtn');
+        const premiumModal = document.getElementById('premiumModal');
+        const closePremiumModal = document.getElementById('closePremiumModal');
+
+        premiumBtn.addEventListener('click', () => {
+            premiumModal.classList.remove('hidden');
+        });
+
+        closePremiumModal.addEventListener('click', () => {
+            premiumModal.classList.add('hidden');
+        });
+
+        premiumModal.addEventListener('click', (e) => {
+            if (e.target === premiumModal) {
+                premiumModal.classList.add('hidden');
+            }
+        });
+
+        // Add nav button styling
+        const style = document.createElement('style');
+        style.textContent = `
+            .nav-btn {
+                padding: 0.75rem 1.5rem;
+                border-radius: 0.5rem;
+                background: transparent;
+                color: #9CA3AF;
+                font-weight: 500;
+                transition: all 0.3s ease;
+                border: none;
+                cursor: pointer;
+                white-space: nowrap;
+            }
+            .nav-btn:hover {
+                background: rgba(139, 92, 246, 0.1);
+                color: #8B5CF6;
+            }
+            .nav-btn.active {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Add some demo functionality for ads
+        setTimeout(() => {
+            const adBanners = document.querySelectorAll('[class*="border-dashed"]');
+            adBanners.forEach((ad, index) => {
+                setTimeout(() => {
+                    ad.style.background = 'linear-gradient(45deg, #FF6B6B, #4ECDC4)';
+                    ad.innerHTML = `
+                        <div class="text-white text-center cursor-pointer">
+                            <i class="fas fa-ad text-2xl mb-2"></i>
+                            <p class="font-semibold">Sample Advertisement ${index + 1}</p>
+                            <p class="text-sm opacity-90">Click to learn more</p>
+                        </div>
+                    `;
+                    ad.classList.add('hover:opacity-90', 'transition');
+                }, index * 500);
+            });
+        }, 3000);
+    </script>
+</body>
+</html>
